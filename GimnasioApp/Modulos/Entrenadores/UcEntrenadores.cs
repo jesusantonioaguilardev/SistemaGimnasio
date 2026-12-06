@@ -1,10 +1,10 @@
 using GimnasioApp.Comun;
 using GimnasioApp.Datos;
 
-namespace GimnasioApp.Modulos.Catalogos;
+namespace GimnasioApp.Modulos.Entrenadores;
 
 /// <summary>
-/// Catálogo de entrenadores.  Elaboró: Díaz Romero Diego Alonso
+/// Catálogo de entrenadores.  Elaboró: Aguilar Corrales Jesús Antonio
 /// Usa: sp_Entrenador_Consultar (vista vw_Entrenadores) y sp_Entrenador_Eliminar
 /// (el trigger tr_Entrenador_EvitarBaja impide dar de baja a quien tiene socios activos).
 /// </summary>

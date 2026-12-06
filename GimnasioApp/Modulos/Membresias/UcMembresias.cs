@@ -1,11 +1,11 @@
 using GimnasioApp.Comun;
 using GimnasioApp.Datos;
 
-namespace GimnasioApp.Modulos.Catalogos;
+namespace GimnasioApp.Modulos.Membresias;
 
 /// <summary>
 /// Catálogo de membresías.  Elaboró: Díaz Romero Diego Alonso
-/// Usa: sp_Membresia_Consultar, sp_Membresia_Eliminar y la tabla HISTORIAL_PRECIOS
+/// Usa: sp_Membresia_Consultar (con la función fn_CostoPorDia), sp_Membresia_Eliminar y la tabla HISTORIAL_PRECIOS
 /// (llenada por el trigger tr_Membresia_HistorialPrecio).
 /// </summary>
 public class UcMembresias : UcModulo
@@ -30,7 +30,7 @@ public class UcMembresias : UcModulo
         Ui.Columnas(Grid, new()
         {
             ["id_membresia"] = "No.", ["nombre"] = "Membresía", ["precio"] = "Precio",
-            ["duracion_dias"] = "Duración (días)", ["estatus"] = "Estatus", ["descripcion"] = "Descripción",
+            ["duracion_dias"] = "Duración (días)", ["costo_por_dia"] = "Costo por día", ["estatus"] = "Estatus", ["descripcion"] = "Descripción",
         });
         LblResumen.Text = $"{dt.Rows.Count} membresías   ·   {dt.Select("estatus = 'Activo'").Length} activas";
     }

@@ -1,10 +1,10 @@
 using GimnasioApp.Comun;
 using GimnasioApp.Datos;
 
-namespace GimnasioApp.Modulos.Catalogos;
+namespace GimnasioApp.Modulos.Entrenadores;
 
 /// <summary>
-/// Alta y modificación de entrenadores.  Elaboró: Díaz Romero Diego Alonso
+/// Alta y modificación de entrenadores.  Elaboró: Aguilar Corrales Jesús Antonio
 /// Usa: sp_Entrenador_Insertar, sp_Entrenador_Actualizar.
 /// </summary>
 public class FrmEntrenadorEditar : FrmDialogo

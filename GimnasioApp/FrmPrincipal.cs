@@ -1,7 +1,8 @@
 using GimnasioApp.Comun;
 using GimnasioApp.Datos;
 using GimnasioApp.Modulos;
-using GimnasioApp.Modulos.Catalogos;
+using GimnasioApp.Modulos.Entrenadores;
+using GimnasioApp.Modulos.Membresias;
 using GimnasioApp.Modulos.Movimientos;
 using GimnasioApp.Modulos.Socios;
 

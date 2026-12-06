@@ -1,7 +1,7 @@
 using GimnasioApp.Comun;
 using GimnasioApp.Datos;
 
-namespace GimnasioApp.Modulos.Catalogos;
+namespace GimnasioApp.Modulos.Membresias;
 
 /// <summary>
 /// Alta y modificación de membresías.  Elaboró: Díaz Romero Diego Alonso

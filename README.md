@@ -2,7 +2,7 @@
 
 Proyecto de Taller de Base de Datos: base de datos **GimnasioDB** (SQL Server) y aplicación de escritorio en **C# WinForms (.NET 9)**.
 
-**Equipo:** Aguirre Franco Jesús Antonio · Díaz Romero Diego Alonso · Aguilar Corrales Jesús Antonio
+**Equipo (un catálogo por integrante):** Aguirre Franco Jesús Antonio (SOCIO) · Díaz Romero Diego Alonso (MEMBRESIAS) · Aguilar Corrales Jesús Antonio (ENTRENADORES, movimientos PAGOS y ASIGNACION_ENTRENADOR, e integración)
 
 ## Cómo ejecutarlo
 
@@ -23,8 +23,9 @@ Si en otra computadora la instancia de SQL Server tiene otro nombre, solo cambia
 
 | Carpeta | Pantallas | Integrante |
 |---|---|---|
-| `Modulos/Socios` | Socios, alta/edición de socio, expediente del socio | Aguirre Franco Jesús Antonio |
-| `Modulos/Catalogos` | Membresías y Entrenadores con sus formularios | Díaz Romero Diego Alonso |
+| `Modulos/Socios` | Catálogo SOCIO: socios, alta/edición, expediente del socio | Aguirre Franco Jesús Antonio |
+| `Modulos/Membresias` | Catálogo MEMBRESIAS con su formulario e historial de precios | Díaz Romero Diego Alonso |
+| `Modulos/Entrenadores` | Catálogo ENTRENADORES con su formulario | Aguilar Corrales Jesús Antonio |
 | `Modulos/Movimientos` | Pagos, Asignaciones y Reportes | Aguilar Corrales Jesús Antonio |
 | `Modulos/UcInicio.cs`, `FrmLogin.cs`, `FrmPrincipal.cs` | Inicio, login y menú principal | Aguilar Corrales Jesús Antonio (integración) |
 | `Datos/` y `Comun/` | Conexión a la BD, estilos y formularios base que comparten todas las pantallas | Equipo |

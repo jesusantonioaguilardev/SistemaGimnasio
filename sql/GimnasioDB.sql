@@ -4,9 +4,10 @@
 
    Integrantes del equipo:
      - Aguirre Franco Jesús Antonio    (Catálogo SOCIO)
-     - Díaz Romero Diego Alonso        (Catálogos MEMBRESIAS y ENTRENADORES)
-     - Aguilar Corrales Jesús Antonio  (Movimientos PAGOS y ASIGNACION_ENTRENADOR,
-                                        usuarios del sistema e integración)
+     - Díaz Romero Diego Alonso        (Catálogo MEMBRESIAS)
+     - Aguilar Corrales Jesús Antonio  (Catálogo ENTRENADORES, movimientos PAGOS y
+                                        ASIGNACION_ENTRENADOR, usuarios del sistema
+                                        e integración)
 
    Contenido:
      1. Creación de la base de datos y uso
@@ -61,7 +62,7 @@ CREATE TABLE MEMBRESIAS (
     estatus       VARCHAR(10)  NOT NULL
 );
 
--- 2.3 ENTRENADORES  (Díaz Romero Diego Alonso)
+-- 2.3 ENTRENADORES  (Aguilar Corrales Jesús Antonio)
 CREATE TABLE ENTRENADORES (
     id_entrenador      INT IDENTITY(1,1) NOT NULL,
     nombre             VARCHAR(50)   NOT NULL,
@@ -155,7 +156,7 @@ ALTER TABLE MEMBRESIAS ADD
     CONSTRAINT CHK_estatus          CHECK (estatus IN ('Activo', 'Inactivo')),
     CONSTRAINT DF_estatus           DEFAULT 'Activo' FOR estatus;
 
--- 3.3 ENTRENADORES  (Díaz Romero Diego Alonso)
+-- 3.3 ENTRENADORES  (Aguilar Corrales Jesús Antonio)
 ALTER TABLE ENTRENADORES ADD
     CONSTRAINT PK_entrenadores          PRIMARY KEY (id_entrenador),
     CONSTRAINT UQ_telefono              UNIQUE (telefono),
@@ -297,7 +298,7 @@ BEGIN
     RETURN CASE WHEN @dias IS NULL OR @dias < 0 THEN 0 ELSE @dias END;
 END
 
--- 4.3 fn_NombreCompletoEntrenador  (Díaz Romero Diego Alonso)
+-- 4.3 fn_NombreCompletoEntrenador  (Aguilar Corrales Jesús Antonio)
 CREATE FUNCTION dbo.fn_NombreCompletoEntrenador (@id_entrenador INT)
 RETURNS VARCHAR(160)
 AS
@@ -314,7 +315,15 @@ BEGIN
     RETURN ROUND(@precio - (@precio * @porcentaje / 100), 2);
 END
 
--- 4.5 fn_CalcularVencimiento: fecha de vencimiento según la duración de la membresía  (Aguilar Corrales Jesús Antonio)
+-- 4.5 fn_CostoPorDia: cuánto cuesta cada día de una membresía (precio / duración)  (Díaz Romero Diego Alonso)
+CREATE FUNCTION dbo.fn_CostoPorDia (@precio DECIMAL(8,2), @duracion_dias INT)
+RETURNS DECIMAL(8,2)
+AS
+BEGIN
+    RETURN CASE WHEN @duracion_dias > 0 THEN ROUND(@precio / @duracion_dias, 2) ELSE 0 END;
+END
+
+-- 4.6 fn_CalcularVencimiento: fecha de vencimiento según la duración de la membresía  (Aguilar Corrales Jesús Antonio)
 CREATE FUNCTION dbo.fn_CalcularVencimiento (@id_membresia INT, @fecha_inicio DATE)
 RETURNS DATE
 AS
@@ -322,7 +331,7 @@ BEGIN
     RETURN (SELECT DATEADD(DAY, duracion_dias, @fecha_inicio) FROM MEMBRESIAS WHERE id_membresia = @id_membresia);
 END
 
--- 4.6 fn_TotalPagadoSocio: total que ha pagado un socio  (Aguilar Corrales Jesús Antonio)
+-- 4.7 fn_TotalPagadoSocio: total que ha pagado un socio  (Aguilar Corrales Jesús Antonio)
 CREATE FUNCTION dbo.fn_TotalPagadoSocio (@id_socio INT)
 RETURNS DECIMAL(10,2)
 AS
@@ -397,11 +406,12 @@ FROM SOCIO AS S;
 CREATE VIEW vw_Membresias_Activas
 AS
 SELECT id_membresia, nombre, descripcion, duracion_dias, precio,
-       dbo.fn_PrecioConDescuento(precio, 10) AS precio_promocion_10
+       dbo.fn_PrecioConDescuento(precio, 10) AS precio_promocion_10,
+       dbo.fn_CostoPorDia(precio, duracion_dias) AS costo_por_dia
 FROM MEMBRESIAS
 WHERE estatus = 'Activo';
 
--- 6.3 vw_Entrenadores: entrenadores con nombre completo y número de socios activos  (Díaz Romero Diego Alonso)
+-- 6.3 vw_Entrenadores: entrenadores con nombre completo y número de socios activos  (Aguilar Corrales Jesús Antonio)
 CREATE VIEW vw_Entrenadores
 AS
 SELECT E.id_entrenador, dbo.fn_NombreCompletoEntrenador(E.id_entrenador) AS nombre_completo,
@@ -581,13 +591,14 @@ CREATE PROCEDURE sp_Membresia_Consultar
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT id_membresia, nombre, descripcion, duracion_dias, precio, estatus
+    SELECT id_membresia, nombre, descripcion, duracion_dias, precio,
+           dbo.fn_CostoPorDia(precio, duracion_dias) AS costo_por_dia, estatus
     FROM MEMBRESIAS
     WHERE @solo_activas = 0 OR estatus = 'Activo'
     ORDER BY duracion_dias, precio;
 END
 
-/* ---------- 7.3 ENTRENADORES  (Díaz Romero Diego Alonso) ---------- */
+/* ---------- 7.3 ENTRENADORES  (Aguilar Corrales Jesús Antonio) ---------- */
 CREATE PROCEDURE sp_Entrenador_Insertar
     @nombre VARCHAR(50), @apellido_paterno VARCHAR(50), @apellido_materno VARCHAR(50),
     @telefono VARCHAR(15), @correo VARCHAR(100), @especialidad VARCHAR(50),
@@ -848,7 +859,7 @@ BEGIN
 END
 
 -- 8.3 tr_Entrenador_EvitarBaja: no permite dar de baja a un entrenador que todavía tiene socios
---     con asignación activa  (Díaz Romero Diego Alonso)
+--     con asignación activa  (Aguilar Corrales Jesús Antonio)
 CREATE TRIGGER tr_Entrenador_EvitarBaja
 ON ENTRENADORES
 AFTER UPDATE
