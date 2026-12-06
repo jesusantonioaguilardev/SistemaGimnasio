@@ -47,6 +47,8 @@ Todos los cambios a la base de datos se hacen con procedimientos almacenados; lo
 
 `Guia_de_estudio_Proyecto_Gimnasio.docx` (y su PDF) explica cómo poner a funcionar el proyecto y, por integrante, sus tablas, reglas, funciones, vistas, procedimientos, transacciones y triggers, con preguntas probables y un guion para la demostración.
 
+`Presentacion_de_estudio_Gimnasio.pptx` (y su PDF) es la versión en diapositivas para repasar: una sección por integrante con su catálogo, objetos, preguntas probables y el guion de la demostración.
+
 ## Archivos para entregar
 
 - **ACT-U6-2:** `sql/GimnasioDB.sql` (versión sin `GO`, como la pidió la maestra; para crear la base de datos de una sola vez usa `sql/GimnasioDB_ejecutable.sql`, que es el mismo script con los separadores `GO`)
