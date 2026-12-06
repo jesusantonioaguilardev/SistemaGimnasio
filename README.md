@@ -1,0 +1,48 @@
+# Sistema de Gestión de Gimnasio
+
+Proyecto de Taller de Base de Datos: base de datos **GimnasioDB** (SQL Server) y aplicación de escritorio en **C# WinForms (.NET 9)**.
+
+**Equipo:** Aguirre Franco Jesús Antonio · Díaz Romero Diego Alonso · Aguilar Corrales Jesús Antonio
+
+## Cómo ejecutarlo
+
+1. Abrir `sql/GimnasioDB.sql` en SQL Server Management Studio y ejecutarlo completo (F5). Crea la base de datos con sus tablas, reglas, funciones, vistas, procedimientos, triggers y datos de prueba. Si la base ya existe la borra y la vuelve a crear.
+2. Abrir `ProyectoGimnasio.sln` en Visual Studio 2022 y presionar F5.
+3. Iniciar sesión:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin` | `admin123` | Administrador (todo el sistema) |
+| `recepcion` | `recep123` | Recepción (Inicio, Socios, Pagos y Asignaciones) |
+
+La conexión está en `GimnasioApp/Datos/Db.cs`:
+`Server=.\SQLEXPRESS;Database=GimnasioDB;Integrated Security=True;TrustServerCertificate=True`.
+Si en otra computadora la instancia de SQL Server tiene otro nombre, solo cambia `.\SQLEXPRESS` en esa línea.
+
+## Estructura del proyecto (quién hizo qué)
+
+| Carpeta | Pantallas | Integrante |
+|---|---|---|
+| `Modulos/Socios` | Socios, alta/edición de socio, expediente del socio | Aguirre Franco Jesús Antonio |
+| `Modulos/Catalogos` | Membresías y Entrenadores con sus formularios | Díaz Romero Diego Alonso |
+| `Modulos/Movimientos` | Pagos, Asignaciones y Reportes | Aguilar Corrales Jesús Antonio |
+| `Modulos/UcInicio.cs`, `FrmLogin.cs`, `FrmPrincipal.cs` | Inicio, login y menú principal | Aguilar Corrales Jesús Antonio (integración) |
+| `Datos/` y `Comun/` | Conexión a la BD, estilos y formularios base que comparten todas las pantallas | Equipo |
+
+Cada pantalla tiene un comentario al inicio que dice quién la elaboró y qué procedimientos, vistas o triggers usa.
+
+## Qué hace el sistema
+
+- **Inicio:** socios vigentes, por vencer en 7 días, vencidos, ingresos del mes y entrenadores activos; lista de membresías por vencer con botón para cobrar.
+- **Socios:** buscar, dar de alta, editar, registrar pago, ver expediente (pagos, entrenadores y bitácora) y dar de baja. Si el socio ya tiene pagos se marca como *Cancelada* en lugar de borrarse.
+- **Pagos:** cobrar una membresía (calcula el vencimiento; si el socio sigue vigente, la nueva empieza cuando termina la actual), consultar por periodo y cancelar pagos (solo administrador).
+- **Asignaciones:** asignar entrenador a un socio vigente y finalizar asignaciones.
+- **Membresías y Entrenadores** (administrador): altas, cambios, bajas e historial de precios.
+- **Reportes** (administrador): ingresos por periodo (por membresía y por método de pago), ingresos por mes, bitácora de socios e historial de precios.
+
+Todos los cambios a la base de datos se hacen con procedimientos almacenados; los mensajes de error que se muestran al usuario vienen de los `THROW` de esos procedimientos y de los triggers.
+
+## Archivos para entregar
+
+- **ACT-U6-2:** `sql/GimnasioDB.sql`
+- **ACT-U6-3:** `Rubrica_por_Equipo_Gimnasio.xlsx`
