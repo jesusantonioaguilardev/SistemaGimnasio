@@ -980,6 +980,51 @@ BEGIN
 END
 GO
 
+-- 8.6 tr_Membresia_EvitarBorrado (INSTEAD OF DELETE): en lugar de borrar una membresía que ya
+--     tiene pagos la pasa a 'Inactivo'; las que no tienen pagos sí se borran (con su historial)
+--     (Díaz Romero Diego Alonso)
+CREATE TRIGGER tr_Membresia_EvitarBorrado
+ON MEMBRESIAS
+INSTEAD OF DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE M SET estatus = 'Inactivo'
+    FROM MEMBRESIAS AS M
+    INNER JOIN deleted AS D ON M.id_membresia = D.id_membresia
+    WHERE EXISTS (SELECT 1 FROM PAGOS AS P WHERE P.id_membresia = D.id_membresia);
+
+    DELETE H FROM HISTORIAL_PRECIOS AS H
+    INNER JOIN deleted AS D ON H.id_membresia = D.id_membresia
+    WHERE NOT EXISTS (SELECT 1 FROM PAGOS AS P WHERE P.id_membresia = D.id_membresia);
+
+    DELETE M FROM MEMBRESIAS AS M
+    INNER JOIN deleted AS D ON M.id_membresia = D.id_membresia
+    WHERE NOT EXISTS (SELECT 1 FROM PAGOS AS P WHERE P.id_membresia = D.id_membresia);
+END
+GO
+
+-- 8.7 tr_Entrenador_EvitarBorrado (INSTEAD OF DELETE): en lugar de borrar a un entrenador que ya
+--     tiene asignaciones lo pasa a 'Inactivo' (y entonces tr_Entrenador_EvitarBaja revisa que no
+--     tenga socios activos); los que no tienen asignaciones sí se borran
+--     (Aguilar Corrales Jesús Antonio)
+CREATE TRIGGER tr_Entrenador_EvitarBorrado
+ON ENTRENADORES
+INSTEAD OF DELETE
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE E SET estatus = 'Inactivo'
+    FROM ENTRENADORES AS E
+    INNER JOIN deleted AS D ON E.id_entrenador = D.id_entrenador
+    WHERE EXISTS (SELECT 1 FROM ASIGNACION_ENTRENADOR AS A WHERE A.id_entrenador = D.id_entrenador);
+
+    DELETE E FROM ENTRENADORES AS E
+    INNER JOIN deleted AS D ON E.id_entrenador = D.id_entrenador
+    WHERE NOT EXISTS (SELECT 1 FROM ASIGNACION_ENTRENADOR AS A WHERE A.id_entrenador = D.id_entrenador);
+END
+GO
+
 -- Al terminar se actualizan los estados de los socios según la fecha de hoy
 EXEC sp_Socios_ActualizarEstados;
 GO

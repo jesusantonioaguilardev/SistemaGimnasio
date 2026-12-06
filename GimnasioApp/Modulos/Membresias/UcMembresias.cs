@@ -6,7 +6,8 @@ namespace GimnasioApp.Modulos.Membresias;
 /// <summary>
 /// Catálogo de membresías.  Elaboró: Díaz Romero Diego Alonso
 /// Usa: sp_Membresia_Consultar (con la función fn_CostoPorDia), sp_Membresia_Eliminar y la tabla HISTORIAL_PRECIOS
-/// (llenada por el trigger tr_Membresia_HistorialPrecio).
+/// (llenada por el trigger tr_Membresia_HistorialPrecio). Al eliminar, el DELETE pasa por el trigger
+/// INSTEAD OF tr_Membresia_EvitarBorrado (si ya tiene pagos solo la desactiva).
 /// </summary>
 public class UcMembresias : UcModulo
 {

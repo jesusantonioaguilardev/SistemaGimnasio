@@ -6,7 +6,8 @@ namespace GimnasioApp.Modulos.Entrenadores;
 /// <summary>
 /// Catálogo de entrenadores.  Elaboró: Aguilar Corrales Jesús Antonio
 /// Usa: sp_Entrenador_Consultar (vista vw_Entrenadores) y sp_Entrenador_Eliminar
-/// (el trigger tr_Entrenador_EvitarBaja impide dar de baja a quien tiene socios activos).
+/// (el DELETE pasa por el trigger INSTEAD OF tr_Entrenador_EvitarBorrado y el trigger
+/// tr_Entrenador_EvitarBaja impide dar de baja a quien tiene socios activos).
 /// </summary>
 public class UcEntrenadores : UcModulo
 {
