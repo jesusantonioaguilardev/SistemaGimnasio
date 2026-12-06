@@ -24,19 +24,14 @@
    1. CREACIÓN DE LA BASE DE DATOS Y USO
    ===================================================================================== */
 USE master;
-GO
 IF DB_ID('GimnasioDB') IS NOT NULL
 BEGIN
     ALTER DATABASE GimnasioDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
     DROP DATABASE GimnasioDB;
 END
-GO
 CREATE DATABASE GimnasioDB;
-GO
 USE GimnasioDB;
-GO
 SET DATEFORMAT ymd;
-GO
 
 
 /* =====================================================================================
@@ -55,7 +50,6 @@ CREATE TABLE SOCIO (
     fecha_reg  DATE        NOT NULL,
     estado     VARCHAR(15) NOT NULL
 );
-GO
 
 -- 2.2 MEMBRESIAS  (Díaz Romero Diego Alonso)
 CREATE TABLE MEMBRESIAS (
@@ -66,7 +60,6 @@ CREATE TABLE MEMBRESIAS (
     precio        DECIMAL(8,2) NOT NULL,
     estatus       VARCHAR(10)  NOT NULL
 );
-GO
 
 -- 2.3 ENTRENADORES  (Díaz Romero Diego Alonso)
 CREATE TABLE ENTRENADORES (
@@ -82,7 +75,6 @@ CREATE TABLE ENTRENADORES (
     fecha_contratacion DATE          NOT NULL,
     estatus            VARCHAR(10)   NOT NULL
 );
-GO
 
 -- 2.4 PAGOS  (Aguilar Corrales Jesús Antonio)
 CREATE TABLE PAGOS (
@@ -96,7 +88,6 @@ CREATE TABLE PAGOS (
     metodo_pago       VARCHAR(15)  NOT NULL,
     observaciones     VARCHAR(100) NULL
 );
-GO
 
 -- 2.5 ASIGNACION_ENTRENADOR  (Aguilar Corrales Jesús Antonio)
 CREATE TABLE ASIGNACION_ENTRENADOR (
@@ -109,7 +100,6 @@ CREATE TABLE ASIGNACION_ENTRENADOR (
     dias_semana      TINYINT     NOT NULL,
     estatus          VARCHAR(12) NOT NULL
 );
-GO
 
 -- 2.6 USUARIOS del sistema (inicio de sesión de la aplicación)  (Aguilar Corrales Jesús Antonio)
 CREATE TABLE USUARIOS (
@@ -120,7 +110,6 @@ CREATE TABLE USUARIOS (
     rol         VARCHAR(15)    NOT NULL,
     activo      BIT            NOT NULL
 );
-GO
 
 -- 2.7 BITACORA_SOCIO (la llena el trigger tr_Socio_Bitacora)  (Aguirre Franco Jesús Antonio)
 CREATE TABLE BITACORA_SOCIO (
@@ -132,7 +121,6 @@ CREATE TABLE BITACORA_SOCIO (
     fecha       DATETIME     NOT NULL,
     terminal    VARCHAR(100) NOT NULL
 );
-GO
 
 -- 2.8 HISTORIAL_PRECIOS (la llena el trigger tr_Membresia_HistorialPrecio)  (Díaz Romero Diego Alonso)
 CREATE TABLE HISTORIAL_PRECIOS (
@@ -143,7 +131,6 @@ CREATE TABLE HISTORIAL_PRECIOS (
     usuario         VARCHAR(100) NOT NULL,
     fecha           DATETIME     NOT NULL
 );
-GO
 
 
 /* =====================================================================================
@@ -158,7 +145,6 @@ ALTER TABLE SOCIO ADD
     CONSTRAINT CK_SOCIO_estado   CHECK (estado IN ('Vigente', 'Vencida', 'Cancelada')),
     CONSTRAINT DF_SOCIO_fechareg DEFAULT GETDATE() FOR fecha_reg,
     CONSTRAINT DF_SOCIO_estado   DEFAULT 'Vencida' FOR estado;
-GO
 
 -- 3.2 MEMBRESIAS  (Díaz Romero Diego Alonso)
 ALTER TABLE MEMBRESIAS ADD
@@ -168,7 +154,6 @@ ALTER TABLE MEMBRESIAS ADD
     CONSTRAINT CHK_precio           CHECK (precio >= 0),
     CONSTRAINT CHK_estatus          CHECK (estatus IN ('Activo', 'Inactivo')),
     CONSTRAINT DF_estatus           DEFAULT 'Activo' FOR estatus;
-GO
 
 -- 3.3 ENTRENADORES  (Díaz Romero Diego Alonso)
 ALTER TABLE ENTRENADORES ADD
@@ -179,7 +164,6 @@ ALTER TABLE ENTRENADORES ADD
     CONSTRAINT CHK_entrenadores_estatus CHECK (estatus IN ('Activo', 'Inactivo')),
     CONSTRAINT DF_fecha_contratacion    DEFAULT GETDATE() FOR fecha_contratacion,
     CONSTRAINT DF_entrenadores_estatus  DEFAULT 'Activo' FOR estatus;
-GO
 
 -- 3.4 PAGOS  (Aguilar Corrales Jesús Antonio)
 ALTER TABLE PAGOS ADD
@@ -191,7 +175,6 @@ ALTER TABLE PAGOS ADD
     CONSTRAINT CHK_pagos_metodo   CHECK (metodo_pago IN ('Efectivo', 'Tarjeta', 'Transferencia')),
     CONSTRAINT DF_pagos_fecha_pago DEFAULT GETDATE() FOR fecha_pago,
     CONSTRAINT DF_pagos_metodo     DEFAULT 'Efectivo' FOR metodo_pago;
-GO
 
 -- 3.5 ASIGNACION_ENTRENADOR  (Aguilar Corrales Jesús Antonio)
 ALTER TABLE ASIGNACION_ENTRENADOR ADD
@@ -204,7 +187,6 @@ ALTER TABLE ASIGNACION_ENTRENADOR ADD
     CONSTRAINT CHK_asignacion_estatus   CHECK (estatus IN ('Activa', 'Finalizada')),
     CONSTRAINT DF_asignacion_fecha      DEFAULT GETDATE() FOR fecha_asignacion,
     CONSTRAINT DF_asignacion_estatus    DEFAULT 'Activa' FOR estatus;
-GO
 
 -- 3.6 Tablas de apoyo  (USUARIOS: Aguilar / BITACORA_SOCIO: Aguirre / HISTORIAL_PRECIOS: Díaz)
 ALTER TABLE USUARIOS ADD
@@ -219,7 +201,6 @@ ALTER TABLE HISTORIAL_PRECIOS ADD
     CONSTRAINT PK_historial_precios PRIMARY KEY (id_historial),
     CONSTRAINT FK_historial_membresia FOREIGN KEY (id_membresia) REFERENCES MEMBRESIAS (id_membresia),
     CONSTRAINT DF_historial_fecha DEFAULT GETDATE() FOR fecha;
-GO
 
 -- 3.7 DATOS INICIALES (para probar el sistema; las fechas se calculan a partir del día de hoy)
 DECLARE @hoy DATE = CAST(GETDATE() AS DATE);
@@ -283,7 +264,6 @@ INSERT INTO ASIGNACION_ENTRENADOR (id_socio, id_entrenador, fecha_asignacion, fe
 INSERT INTO USUARIOS (usuario, contrasena, nombre, rol, activo) VALUES
 ('admin',     HASHBYTES('SHA2_256', N'admin123'), 'Administrador del gimnasio', 'Administrador', 1),
 ('recepcion', HASHBYTES('SHA2_256', N'recep123'), 'Recepción turno matutino',   'Recepcion',     1);
-GO
 
 
 /* =====================================================================================
@@ -306,7 +286,6 @@ BEGIN
     END
     RETURN @resultado;
 END
-GO
 
 -- 4.2 fn_DiasRestantes: días que le quedan a la membresía de un socio (0 si ya venció)  (Aguirre Franco Jesús Antonio)
 CREATE FUNCTION dbo.fn_DiasRestantes (@id_socio INT)
@@ -317,7 +296,6 @@ BEGIN
     DECLARE @dias INT = DATEDIFF(DAY, CAST(GETDATE() AS DATE), @vence);
     RETURN CASE WHEN @dias IS NULL OR @dias < 0 THEN 0 ELSE @dias END;
 END
-GO
 
 -- 4.3 fn_NombreCompletoEntrenador  (Díaz Romero Diego Alonso)
 CREATE FUNCTION dbo.fn_NombreCompletoEntrenador (@id_entrenador INT)
@@ -327,7 +305,6 @@ BEGIN
     RETURN (SELECT nombre + ' ' + apellido_paterno + ISNULL(' ' + apellido_materno, '')
             FROM ENTRENADORES WHERE id_entrenador = @id_entrenador);
 END
-GO
 
 -- 4.4 fn_PrecioConDescuento: aplica un porcentaje de descuento a un precio  (Díaz Romero Diego Alonso)
 CREATE FUNCTION dbo.fn_PrecioConDescuento (@precio DECIMAL(8,2), @porcentaje DECIMAL(5,2))
@@ -336,7 +313,6 @@ AS
 BEGIN
     RETURN ROUND(@precio - (@precio * @porcentaje / 100), 2);
 END
-GO
 
 -- 4.5 fn_CalcularVencimiento: fecha de vencimiento según la duración de la membresía  (Aguilar Corrales Jesús Antonio)
 CREATE FUNCTION dbo.fn_CalcularVencimiento (@id_membresia INT, @fecha_inicio DATE)
@@ -345,7 +321,6 @@ AS
 BEGIN
     RETURN (SELECT DATEADD(DAY, duracion_dias, @fecha_inicio) FROM MEMBRESIAS WHERE id_membresia = @id_membresia);
 END
-GO
 
 -- 4.6 fn_TotalPagadoSocio: total que ha pagado un socio  (Aguilar Corrales Jesús Antonio)
 CREATE FUNCTION dbo.fn_TotalPagadoSocio (@id_socio INT)
@@ -354,7 +329,6 @@ AS
 BEGIN
     RETURN ISNULL((SELECT SUM(monto) FROM PAGOS WHERE id_socio = @id_socio), 0);
 END
-GO
 
 
 /* =====================================================================================
@@ -378,7 +352,6 @@ BEGIN CATCH
     IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
     PRINT 'Transacción 5.1 cancelada (ROLLBACK): ' + ERROR_MESSAGE();
 END CATCH
-GO
 
 -- 5.2 Ajuste de precios con SAVEPOINT: se aumenta 10% la mensualidad y la trimestral, y se
 --     deshace solo el aumento de la anual regresando al punto de guardado  (Díaz Romero Diego Alonso)
@@ -389,7 +362,6 @@ BEGIN TRANSACTION;
     ROLLBACK TRANSACTION antes_anual;      -- la anual conserva su precio
 COMMIT TRANSACTION;
 PRINT 'Transacción 5.2: aumento aplicado a Mensual y Trimestral; la Anual se deshizo con SAVEPOINT.';
-GO
 
 -- 5.3 Alta de socio con su primer pago: si el pago no es válido (monto 0) se deshace también el
 --     alta del socio (ROLLBACK)  (Aguirre Franco Jesús Antonio)
@@ -406,7 +378,6 @@ BEGIN CATCH
     IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
     PRINT 'Transacción 5.3 cancelada (ROLLBACK), el socio no se registró: ' + ERROR_MESSAGE();
 END CATCH
-GO
 
 
 /* =====================================================================================
@@ -421,7 +392,6 @@ SELECT S.id_socio, S.nombre, S.direccion, S.telefono, S.correo, S.fecha_reg, S.e
        dbo.fn_DiasRestantes(S.id_socio)  AS dias_restantes,
        dbo.fn_TotalPagadoSocio(S.id_socio) AS total_pagado
 FROM SOCIO AS S;
-GO
 
 -- 6.2 vw_Membresias_Activas: membresías que se pueden contratar  (Díaz Romero Diego Alonso)
 CREATE VIEW vw_Membresias_Activas
@@ -430,7 +400,6 @@ SELECT id_membresia, nombre, descripcion, duracion_dias, precio,
        dbo.fn_PrecioConDescuento(precio, 10) AS precio_promocion_10
 FROM MEMBRESIAS
 WHERE estatus = 'Activo';
-GO
 
 -- 6.3 vw_Entrenadores: entrenadores con nombre completo y número de socios activos  (Díaz Romero Diego Alonso)
 CREATE VIEW vw_Entrenadores
@@ -441,7 +410,6 @@ SELECT E.id_entrenador, dbo.fn_NombreCompletoEntrenador(E.id_entrenador) AS nomb
        (SELECT COUNT(*) FROM ASIGNACION_ENTRENADOR AS A
         WHERE A.id_entrenador = E.id_entrenador AND A.estatus = 'Activa') AS socios_activos
 FROM ENTRENADORES AS E;
-GO
 
 -- 6.4 vw_Pagos_Detalle: pagos con nombre del socio y de la membresía  (Aguilar Corrales Jesús Antonio)
 CREATE VIEW vw_Pagos_Detalle
@@ -451,7 +419,6 @@ SELECT P.id_pago, P.id_socio, S.nombre AS socio, P.id_membresia, M.nombre AS mem
 FROM PAGOS AS P
 INNER JOIN SOCIO      AS S ON P.id_socio = S.id_socio
 INNER JOIN MEMBRESIAS AS M ON P.id_membresia = M.id_membresia;
-GO
 
 -- 6.5 vw_Asignaciones_Detalle: asignaciones con nombre del socio y del entrenador  (Aguilar Corrales Jesús Antonio)
 CREATE VIEW vw_Asignaciones_Detalle
@@ -462,7 +429,6 @@ SELECT A.id_asignacion, A.id_socio, S.nombre AS socio, A.id_entrenador,
 FROM ASIGNACION_ENTRENADOR AS A
 INNER JOIN SOCIO        AS S ON A.id_socio = S.id_socio
 INNER JOIN ENTRENADORES AS E ON A.id_entrenador = E.id_entrenador;
-GO
 
 -- 6.6 vw_Ingresos_Mensuales: total cobrado por mes  (Aguilar Corrales Jesús Antonio)
 CREATE VIEW vw_Ingresos_Mensuales
@@ -471,7 +437,6 @@ SELECT YEAR(fecha_pago) AS anio, MONTH(fecha_pago) AS mes,
        COUNT(*) AS numero_pagos, SUM(monto) AS total
 FROM PAGOS
 GROUP BY YEAR(fecha_pago), MONTH(fecha_pago);
-GO
 
 
 /* =====================================================================================
@@ -490,7 +455,6 @@ BEGIN
     VALUES (dbo.fn_FormatoNombre(@nombre), @direccion, @telefono, LOWER(@correo), 'Vencida');
     SELECT CAST(SCOPE_IDENTITY() AS INT) AS id_socio;
 END
-GO
 
 CREATE PROCEDURE sp_Socio_Actualizar
     @id_socio INT, @nombre VARCHAR(35), @direccion VARCHAR(25), @telefono VARCHAR(12),
@@ -507,7 +471,6 @@ BEGIN
         correo = LOWER(@correo), estado = @estado
     WHERE id_socio = @id_socio;
 END
-GO
 
 CREATE PROCEDURE sp_Socio_Eliminar
     @id_socio INT
@@ -535,7 +498,6 @@ BEGIN
         SELECT 'ELIMINADO' AS resultado;
     END
 END
-GO
 
 CREATE PROCEDURE sp_Socio_Consultar
     @buscar VARCHAR(50) = NULL
@@ -548,7 +510,6 @@ BEGIN
        OR telefono LIKE '%' + @buscar + '%' OR CAST(id_socio AS VARCHAR) = @buscar
     ORDER BY nombre;
 END
-GO
 
 CREATE PROCEDURE sp_Socios_ActualizarEstados
 AS
@@ -568,7 +529,6 @@ BEGIN
                                           AND P.fecha_inicio <= CAST(GETDATE() AS DATE))
                            THEN 'Vigente' ELSE 'Vencida' END;   -- solo los que cambian
 END
-GO
 
 /* ---------- 7.2 MEMBRESIAS  (Díaz Romero Diego Alonso) ---------- */
 CREATE PROCEDURE sp_Membresia_Insertar
@@ -582,7 +542,6 @@ BEGIN
     VALUES (@nombre, @descripcion, @duracion_dias, @precio);
     SELECT CAST(SCOPE_IDENTITY() AS INT) AS id_membresia;
 END
-GO
 
 CREATE PROCEDURE sp_Membresia_Actualizar
     @id_membresia INT, @nombre VARCHAR(50), @descripcion VARCHAR(150), @duracion_dias INT,
@@ -597,7 +556,6 @@ BEGIN
         precio = @precio, estatus = @estatus
     WHERE id_membresia = @id_membresia;
 END
-GO
 
 CREATE PROCEDURE sp_Membresia_Eliminar
     @id_membresia INT
@@ -617,7 +575,6 @@ BEGIN
         SELECT 'ELIMINADA' AS resultado;
     END
 END
-GO
 
 CREATE PROCEDURE sp_Membresia_Consultar
     @solo_activas BIT = 0
@@ -629,7 +586,6 @@ BEGIN
     WHERE @solo_activas = 0 OR estatus = 'Activo'
     ORDER BY duracion_dias, precio;
 END
-GO
 
 /* ---------- 7.3 ENTRENADORES  (Díaz Romero Diego Alonso) ---------- */
 CREATE PROCEDURE sp_Entrenador_Insertar
@@ -645,7 +601,6 @@ BEGIN
     VALUES (@nombre, @apellido_paterno, NULLIF(@apellido_materno, ''), @telefono, LOWER(@correo), @especialidad, @horario, @sueldo);
     SELECT CAST(SCOPE_IDENTITY() AS INT) AS id_entrenador;
 END
-GO
 
 CREATE PROCEDURE sp_Entrenador_Actualizar
     @id_entrenador INT, @nombre VARCHAR(50), @apellido_paterno VARCHAR(50), @apellido_materno VARCHAR(50),
@@ -663,7 +618,6 @@ BEGIN
         horario = @horario, sueldo = @sueldo, estatus = @estatus
     WHERE id_entrenador = @id_entrenador;
 END
-GO
 
 CREATE PROCEDURE sp_Entrenador_Eliminar
     @id_entrenador INT
@@ -682,7 +636,6 @@ BEGIN
         SELECT 'ELIMINADO' AS resultado;
     END
 END
-GO
 
 CREATE PROCEDURE sp_Entrenador_Consultar
     @buscar VARCHAR(50) = NULL, @solo_activos BIT = 0
@@ -695,7 +648,6 @@ BEGIN
            OR especialidad LIKE '%' + @buscar + '%')
     ORDER BY nombre_completo;
 END
-GO
 
 /* ---------- 7.4 PAGOS  (Aguilar Corrales Jesús Antonio) ---------- */
 CREATE PROCEDURE sp_Pago_Registrar
@@ -738,7 +690,6 @@ BEGIN
         THROW;
     END CATCH
 END
-GO
 
 CREATE PROCEDURE sp_Pago_Eliminar
     @id_pago INT
@@ -757,7 +708,6 @@ BEGIN
         THROW;
     END CATCH
 END
-GO
 
 CREATE PROCEDURE sp_Pagos_Consultar
     @id_socio INT = NULL, @desde DATE = NULL, @hasta DATE = NULL
@@ -770,7 +720,6 @@ BEGIN
       AND (@hasta IS NULL OR fecha_pago <= @hasta)
     ORDER BY fecha_pago DESC, id_pago DESC;
 END
-GO
 
 CREATE PROCEDURE sp_Reporte_Ingresos
     @desde DATE, @hasta DATE
@@ -790,7 +739,6 @@ BEGIN
     GROUP BY metodo_pago
     ORDER BY total DESC;
 END
-GO
 
 /* ---------- 7.5 ASIGNACION_ENTRENADOR  (Aguilar Corrales Jesús Antonio) ---------- */
 CREATE PROCEDURE sp_Asignacion_Registrar
@@ -815,7 +763,6 @@ BEGIN
         THROW;
     END CATCH
 END
-GO
 
 CREATE PROCEDURE sp_Asignacion_Finalizar
     @id_asignacion INT
@@ -828,7 +775,6 @@ BEGIN
     IF @@ROWCOUNT = 0
         THROW 50042, 'La asignación no existe o ya estaba finalizada.', 1;
 END
-GO
 
 CREATE PROCEDURE sp_Asignaciones_Consultar
     @id_socio INT = NULL, @id_entrenador INT = NULL, @solo_activas BIT = 0
@@ -841,7 +787,6 @@ BEGIN
       AND (@solo_activas = 0 OR estatus = 'Activa')
     ORDER BY estatus, fecha_asignacion DESC;
 END
-GO
 
 /* ---------- 7.6 USUARIOS  (Aguilar Corrales Jesús Antonio) ---------- */
 CREATE PROCEDURE sp_Usuario_Login
@@ -853,7 +798,6 @@ BEGIN
     FROM USUARIOS
     WHERE usuario = @usuario AND contrasena = HASHBYTES('SHA2_256', @contrasena) AND activo = 1;
 END
-GO
 
 
 /* =====================================================================================
@@ -886,7 +830,6 @@ BEGIN
     FROM deleted AS D
     WHERE NOT EXISTS (SELECT 1 FROM inserted AS I WHERE I.id_socio = D.id_socio);
 END
-GO
 
 -- 8.2 tr_Membresia_HistorialPrecio: guarda el historial cuando cambia el precio de una
 --     membresía  (Díaz Romero Diego Alonso)
@@ -903,7 +846,6 @@ BEGIN
         INNER JOIN deleted AS D ON I.id_membresia = D.id_membresia
         WHERE I.precio <> D.precio;
 END
-GO
 
 -- 8.3 tr_Entrenador_EvitarBaja: no permite dar de baja a un entrenador que todavía tiene socios
 --     con asignación activa  (Díaz Romero Diego Alonso)
@@ -923,7 +865,6 @@ BEGIN
         THROW 50051, 'No se puede dar de baja al entrenador: todavía tiene socios con asignación activa.', 1;
     END
 END
-GO
 
 -- 8.4 tr_Pago_ActualizarEstadoSocio: al registrar o eliminar un pago recalcula si el socio
 --     queda Vigente o Vencida (los socios cancelados no cambian)  (Aguilar Corrales Jesús Antonio)
@@ -943,7 +884,6 @@ BEGIN
     WHERE S.estado <> 'Cancelada'
       AND S.id_socio IN (SELECT id_socio FROM inserted UNION SELECT id_socio FROM deleted);
 END
-GO
 
 -- 8.5 tr_Asignacion_Validar: solo se puede asignar entrenador a socios vigentes y con
 --     entrenadores activos  (Aguilar Corrales Jesús Antonio)
@@ -966,10 +906,7 @@ BEGIN
         THROW 50062, 'El entrenador seleccionado está inactivo.', 1;
     END
 END
-GO
 
 -- Al terminar se actualizan los estados de los socios según la fecha de hoy
 EXEC sp_Socios_ActualizarEstados;
-GO
 PRINT 'GimnasioDB creada correctamente.';
-GO

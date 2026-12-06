@@ -6,7 +6,7 @@ Proyecto de Taller de Base de Datos: base de datos **GimnasioDB** (SQL Server) y
 
 ## Cómo ejecutarlo
 
-1. Abrir `sql/GimnasioDB.sql` en SQL Server Management Studio y ejecutarlo completo (F5). Crea la base de datos con sus tablas, reglas, funciones, vistas, procedimientos, triggers y datos de prueba. Si la base ya existe la borra y la vuelve a crear.
+1. Abrir `sql/GimnasioDB_ejecutable.sql` en SQL Server Management Studio y ejecutarlo completo (F5). Crea la base de datos con sus tablas, reglas, funciones, vistas, procedimientos, triggers y datos de prueba. Si la base ya existe la borra y la vuelve a crear.
 2. Abrir `ProyectoGimnasio.sln` en Visual Studio 2022 y presionar F5.
 3. Iniciar sesión:
 
@@ -48,5 +48,5 @@ Todos los cambios a la base de datos se hacen con procedimientos almacenados; lo
 
 ## Archivos para entregar
 
-- **ACT-U6-2:** `sql/GimnasioDB.sql`
+- **ACT-U6-2:** `sql/GimnasioDB.sql` (versión sin `GO`, como la pidió la maestra; para crear la base de datos de una sola vez usa `sql/GimnasioDB_ejecutable.sql`, que es el mismo script con los separadores `GO`)
 - **ACT-U6-3:** `Rubrica_por_Equipo_Gimnasio.xlsx`
