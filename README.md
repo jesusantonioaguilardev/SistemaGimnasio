@@ -42,6 +42,10 @@ Cada pantalla tiene un comentario al inicio que dice quién la elaboró y qué p
 
 Todos los cambios a la base de datos se hacen con procedimientos almacenados; los mensajes de error que se muestran al usuario vienen de los `THROW` de esos procedimientos y de los triggers.
 
+## Guía de estudio
+
+`Guia_de_estudio_Proyecto_Gimnasio.docx` (y su PDF) explica cómo poner a funcionar el proyecto y, por integrante, sus tablas, reglas, funciones, vistas, procedimientos, transacciones y triggers, con preguntas probables y un guion para la demostración.
+
 ## Archivos para entregar
 
 - **ACT-U6-2:** `sql/GimnasioDB.sql`
